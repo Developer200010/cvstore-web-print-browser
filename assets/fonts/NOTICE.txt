@@ -1,0 +1,8 @@
+DejaVu fonts — bundled for server-side proof and print rendering.
+Files: DejaVuSans.ttf, DejaVuSans-Bold.ttf, DejaVuSerif.ttf, DejaVuSansMono.ttf
+Version 2.37 (https://dejavu-fonts.github.io/).
+
+Licence: Bitstream Vera Fonts Copyright (free, redistributable, see
+https://dejavu-fonts.github.io/License.html). The fonts are unmodified.
+These faces are used only to rasterise proofs and press files; the browser
+designer uses the visitor's own Helvetica/Arial/Georgia fallbacks.

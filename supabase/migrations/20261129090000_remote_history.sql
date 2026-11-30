@@ -1,0 +1,1 @@
+-- Existing migration applied in the linked Supabase project.
