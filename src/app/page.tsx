@@ -8,6 +8,8 @@ import { getActiveCatalogueSlugs, getCatalogueProducts } from "@/lib/catalog-vis
 import { getCatalogueImages } from "@/lib/catalog-media";
 import { CatalogueSearch } from "@/components/catalogue-search";
 
+export const dynamic = "force-dynamic";
+
 function fromPrice(product: ProductDefinition) {
   return priceOrder(product, { sizeId: product.sizes[0].id, materialId: product.materials[0].id, quantity: product.minQty }).total;
 }

@@ -3,6 +3,11 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
+// The shared header/footer read the live catalogue and auth session. Keep the
+// transactional storefront out of build-time static generation so a temporary
+// database connection delay cannot fail a Vercel deployment.
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: {
     default: "Digital Heroes — web-to-print platform",
