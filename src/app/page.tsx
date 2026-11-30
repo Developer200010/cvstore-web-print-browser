@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { redirect } from "next/navigation";
-import { DIVISIONS, money, priceOrder, type ProductDefinition } from "@/lib/catalog";
+import { DIVISIONS, money, priceOrder, PRODUCTS, type ProductDefinition } from "@/lib/catalog";
 import { PriceCalculator } from "@/components/price-calculator";
 import { getCurrentUser } from "@/lib/auth";
 import { getActiveCatalogueSlugs, getCatalogueProducts } from "@/lib/catalog-visibility";
@@ -28,8 +28,10 @@ export default async function HomePage() {
       Array.isArray(product.materials) &&
       product.materials.length > 0,
   );
-  const productsByDivision = new Map(validProducts.map((product) => [product.division, product]));
-  const visibleProducts = validProducts;
+  // A bad/empty active-catalogue row must not blank the public storefront.
+  // Fall back to the six built-in products until the admin catalogue is valid.
+  const visibleProducts = validProducts.length ? validProducts : PRODUCTS;
+  const productsByDivision = new Map(visibleProducts.map((product) => [product.division, product]));
   const visibleDivisions = DIVISIONS.filter((division) => productsByDivision.has(division.slug));
   const imageMap = await getCatalogueImages(visibleProducts.map((product) => product.slug));
 
