@@ -2,15 +2,13 @@ import Link from "next/link";
 import { signOutAction } from "@/app/actions";
 import { getCurrentUser } from "@/lib/auth";
 import { DIVISIONS } from "@/lib/catalog";
-import { getCatalogueProducts } from "@/lib/catalog-visibility";
-import { getActiveCatalogueSlugs } from "@/lib/catalog-visibility";
 import { LogoutButton } from "@/components/logout-button";
 
 export async function SiteHeader() {
   const user = await getCurrentUser();
-  const activeSlugs = await getActiveCatalogueSlugs();
-  const products = await getCatalogueProducts();
-  const visibleDivisions = DIVISIONS.filter((division) => products.some((product) => product.division === division.slug && activeSlugs.has(product.slug)));
+  // Keep the shared shell independent of the database. The catalogue page
+  // handles live admin visibility; navigation should always render.
+  const visibleDivisions = DIVISIONS;
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/80 no-print">

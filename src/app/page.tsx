@@ -15,10 +15,12 @@ function fromPrice(product: ProductDefinition) {
 }
 
 export default async function HomePage() {
-  const user = await getCurrentUser();
+  const [user, activeSlugs, catalogProducts] = await Promise.all([
+    getCurrentUser(),
+    getActiveCatalogueSlugs(),
+    getCatalogueProducts(),
+  ]);
   if (user?.role === "admin") redirect("/admin");
-  const activeSlugs = await getActiveCatalogueSlugs();
-  const catalogProducts = await getCatalogueProducts();
   const validProducts = catalogProducts.filter(
     (product) =>
       activeSlugs.has(product.slug) &&

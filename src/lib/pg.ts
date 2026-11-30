@@ -18,7 +18,9 @@ export function getSql() {
     // production so connections are released between requests.
     max: Number(process.env.DH_DB_POOL_MAX ?? 1),
     idle_timeout: 20,
-    connect_timeout: 10,
+    // Fail quickly and let catalogue callers use their built-in fallbacks.
+    // A dead database must not leave a public Vercel request hanging.
+    connect_timeout: Number(process.env.DH_DB_CONNECT_TIMEOUT ?? 3),
   });
   return global.__dhSql;
 }

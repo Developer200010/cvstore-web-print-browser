@@ -1,11 +1,8 @@
 import Link from "next/link";
 import { DIVISIONS } from "@/lib/catalog";
-import { getCatalogueProducts, getActiveCatalogueSlugs } from "@/lib/catalog-visibility";
 
 export async function SiteFooter() {
-  const activeSlugs = await getActiveCatalogueSlugs();
-  const products = await getCatalogueProducts();
-  const visibleDivisions = DIVISIONS.filter((division) => products.some((product) => product.division === division.slug && activeSlugs.has(product.slug)));
+  const visibleDivisions = DIVISIONS;
   return (
     <footer className="mt-20 border-t border-line bg-ink text-paper no-print">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
