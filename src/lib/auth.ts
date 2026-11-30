@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "./supabase/server";
 import { createAdminClient } from "./supabase/admin";
+import { getSiteUrl } from "./site-url";
 
 export type SessionUser = {
   id: number;
@@ -82,7 +83,7 @@ export async function registerUser(input: RegisterInput): Promise<CredentialResu
     password: input.password,
     options: {
       data: { name: input.name.trim(), company: input.company?.trim() || null },
-      emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"}/auth/callback`,
+      emailRedirectTo: `${getSiteUrl()}/auth/callback`,
     },
   });
   if (error || !data.user) return { ok: false, error: error?.message ?? "Unable to create the account." };

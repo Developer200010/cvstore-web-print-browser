@@ -1,5 +1,6 @@
 import Stripe from "stripe";
 import { approveProof, getOrder, latestProof, markOrderPaid, reorder, type Order } from "@/lib/orders";
+import { getSiteUrl } from "@/lib/site-url";
 
 let client: Stripe | undefined;
 
@@ -13,7 +14,7 @@ export function getStripe(): Stripe {
 }
 
 function siteUrl(): string {
-  return process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  return getSiteUrl();
 }
 
 export async function createProofApprovalCheckout(order: Order, email: string): Promise<string> {
