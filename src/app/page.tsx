@@ -4,8 +4,6 @@ import { redirect } from "next/navigation";
 import { DIVISIONS, money, priceOrder, PRODUCTS, type ProductDefinition } from "@/lib/catalog";
 import { PriceCalculator } from "@/components/price-calculator";
 import { getCurrentUser } from "@/lib/auth";
-import { getActiveCatalogueSlugs, getCatalogueProducts } from "@/lib/catalog-visibility";
-import { getCatalogueImages } from "@/lib/catalog-media";
 import { CatalogueSearch } from "@/components/catalogue-search";
 
 export const dynamic = "force-dynamic";
@@ -15,27 +13,14 @@ function fromPrice(product: ProductDefinition) {
 }
 
 export default async function HomePage() {
-  const [user, activeSlugs, catalogProducts] = await Promise.all([
-    getCurrentUser(),
-    getActiveCatalogueSlugs(),
-    getCatalogueProducts(),
-  ]);
+  const user = await getCurrentUser();
   if (user?.role === "admin") redirect("/admin");
-  const validProducts = catalogProducts.filter(
-    (product) =>
-      activeSlugs.has(product.slug) &&
-      Boolean(product.division) &&
-      Array.isArray(product.sizes) &&
-      product.sizes.length > 0 &&
-      Array.isArray(product.materials) &&
-      product.materials.length > 0,
-  );
-  // A bad/empty active-catalogue row must not blank the public storefront.
-  // Fall back to the six built-in products until the admin catalogue is valid.
-  const visibleProducts = validProducts.length ? validProducts : PRODUCTS;
+  // The public landing page uses the built-in PRD catalogue so it remains
+  // available even when the database is unavailable during a deployment.
+  const visibleProducts = PRODUCTS;
   const productsByDivision = new Map(visibleProducts.map((product) => [product.division, product]));
   const visibleDivisions = DIVISIONS.filter((division) => productsByDivision.has(division.slug));
-  const imageMap = await getCatalogueImages(visibleProducts.map((product) => product.slug));
+  const imageMap = new Map<string, string>();
 
   return (
     <>
