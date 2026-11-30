@@ -42,6 +42,9 @@ export default async function AdminJobPage({
   const proofs = await listProofs(order.id);
   const proof = await latestProof(order.id);
   const files = await listFiles(order.id);
+  const productionFiles = files.filter((file) =>
+    ["print_pdf", "print_png", "variable_zip", "invoice"].includes(file.kind),
+  );
   const timeline = await listOrderEvents(order.id);
   const proofLog = await listProofEvents(order.id);
   const dataSet = (await getSql()`SELECT filename, rows, columns FROM data_sets WHERE order_id = ${order.id} ORDER BY id DESC LIMIT 1`)[0] as { filename: string; rows: number; columns: string } | undefined;
@@ -194,8 +197,8 @@ export default async function AdminJobPage({
           <section className="card p-5">
             <SectionTitle eyebrow="Production files" title="Output for the press" />
             <div className="mt-4 space-y-2">
-              {files.length === 0 && <Empty>No files generated yet.</Empty>}
-              {files.map((file) => (
+              {productionFiles.length === 0 && <Empty>No files generated yet.</Empty>}
+              {productionFiles.map((file) => (
                 <div key={file.id} className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-line bg-white px-3 py-2">
                   <div>
                     <p className="text-sm font-semibold">{file.label}</p>
@@ -211,7 +214,7 @@ export default async function AdminJobPage({
                 <input type="hidden" name="orderId" value={order.id} />
                 <GenerateFilesButton disabled={!order.files_unlocked} />
               </form>
-              <ProductionDownloads files={files} />
+              <ProductionDownloads files={productionFiles} />
             </div>
             {!order.files_unlocked && (
               <p className="spec mt-2 text-ink-soft">

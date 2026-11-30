@@ -13,9 +13,10 @@ export function getSql() {
   global.__dhSql ??= postgres(process.env.DATABASE_URL, {
     prepare: false,
     // Supabase session-mode poolers have a small per-user connection limit.
-    // A small shared pool is enough for this server-rendered application and
-    // prevents each development reload from exhausting that limit.
-    max: Number(process.env.DH_DB_POOL_MAX ?? 3),
+    // Vercel can create several serverless instances. Keep one connection per
+    // instance by default; use Supabase's transaction pooler (port 6543) in
+    // production so connections are released between requests.
+    max: Number(process.env.DH_DB_POOL_MAX ?? 1),
     idle_timeout: 20,
     connect_timeout: 10,
   });
