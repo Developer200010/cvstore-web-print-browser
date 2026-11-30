@@ -20,6 +20,12 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  await supabase.auth.getUser();
+  // Auth refresh must never hold the entire storefront request open if the
+  // Supabase endpoint is unavailable. A missing session is safe for public
+  // pages; protected pages will redirect through the normal auth guard.
+  await Promise.race([
+    supabase.auth.getUser(),
+    new Promise((resolve) => setTimeout(resolve, 3000)),
+  ]);
   return response;
 }

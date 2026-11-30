@@ -15,7 +15,12 @@ export type SessionUser = {
 /** Supabase Auth and the public profile table are the source of truth. */
 export async function getCurrentUser(): Promise<SessionUser | null> {
   const supabase = await createClient();
-  const { data, error } = await supabase.auth.getUser();
+  const authResult = await Promise.race([
+    supabase.auth.getUser(),
+    new Promise<null>((resolve) => setTimeout(() => resolve(null), 3000)),
+  ]);
+  if (!authResult) return null;
+  const { data, error } = authResult;
   if (error || !data.user?.email) return null;
 
   const admin = createAdminClient();
