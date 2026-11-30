@@ -19,8 +19,18 @@ export default async function HomePage() {
   if (user?.role === "admin") redirect("/admin");
   const activeSlugs = await getActiveCatalogueSlugs();
   const catalogProducts = await getCatalogueProducts();
-  const visibleProducts = catalogProducts.filter((product) => activeSlugs.has(product.slug));
-  const visibleDivisions = DIVISIONS.filter((division) => catalogProducts.some((product) => product.division === division.slug && activeSlugs.has(product.slug)));
+  const validProducts = catalogProducts.filter(
+    (product) =>
+      activeSlugs.has(product.slug) &&
+      Boolean(product.division) &&
+      Array.isArray(product.sizes) &&
+      product.sizes.length > 0 &&
+      Array.isArray(product.materials) &&
+      product.materials.length > 0,
+  );
+  const productsByDivision = new Map(validProducts.map((product) => [product.division, product]));
+  const visibleProducts = validProducts;
+  const visibleDivisions = DIVISIONS.filter((division) => productsByDivision.has(division.slug));
   const imageMap = await getCatalogueImages(visibleProducts.map((product) => product.slug));
 
   return (
@@ -118,7 +128,8 @@ export default async function HomePage() {
 
         <div className="hidden mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visibleDivisions.map((division, i) => {
-            const product = catalogProducts.find((p) => p.division === division.slug)!;
+            const product = productsByDivision.get(division.slug);
+            if (!product) return null;
             return (
               <Link key={division.slug} href={`/products?division=${division.slug}`} className="tile group">
                 <div className="relative aspect-[4/3] overflow-hidden border-b border-line">
@@ -263,7 +274,7 @@ export default async function HomePage() {
             <Link key={d.slug} href={`/gallery#${d.slug}`} className="group block">
               <div className="aspect-square overflow-hidden rounded-[3px] border border-line">
                 <Image
-                  src={imageMap.get(catalogProducts.find((product) => product.division === d.slug)?.slug ?? "") ?? `/gallery/${d.slug}.jpg`}
+                  src={imageMap.get(productsByDivision.get(d.slug)?.slug ?? "") ?? `/gallery/${d.slug}.jpg`}
                   alt={d.name}
                   width={1184}
                   height={880}
