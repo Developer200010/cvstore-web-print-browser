@@ -17,7 +17,7 @@ export async function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
         <Link href="/" className="group flex items-center gap-2.5">
           <span className="leading-none">
-            <span className="display block text-[15px] tracking-[-0.02em] sm:text-base">CVSTORE</span>
+            <span className="display block text-[15px] tracking-[-0.02em] sm:text-base">DIGITAL HEROES</span>
             <span className="eyebrow hidden sm:block">web-to-print · est. 2016</span>
           </span>
         </Link>

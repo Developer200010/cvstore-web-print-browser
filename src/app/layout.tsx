@@ -5,12 +5,12 @@ import { SiteFooter } from "@/components/site-footer";
 
 export const metadata: Metadata = {
   title: {
-    default: "CVStore — web-to-print platform",
-    template: "%s · CVStore",
+    default: "Digital Heroes — web-to-print platform",
+    template: "%s · Digital Heroes",
   },
   description:
     "Six print divisions, one platform. Configure, design, proof and order labels, race numbers, MTB boards, stamps, trophies and laser-cut work — priced live, printed properly.",
-  applicationName: "CVStore",
+  applicationName: "Digital Heroes",
 };
 
 export const viewport: Viewport = {

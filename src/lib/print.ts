@@ -96,9 +96,9 @@ export async function renderPdf(doc: DesignDoc, opts: RenderOptions): Promise<Bu
     }
   }
 
-  pdf.setTitle(opts.title ?? "CVStore — print-ready artwork");
-  pdf.setProducer("CVStore web-to-print engine");
-  pdf.setCreator("CVStore");
+  pdf.setTitle(opts.title ?? "Digital Heroes — print-ready artwork");
+  pdf.setProducer("Digital Heroes web-to-print engine");
+  pdf.setCreator("Digital Heroes");
   pdf.setCreationDate(new Date());
   return Buffer.from(await pdf.save());
 }
@@ -237,7 +237,7 @@ export async function renderInvoicePdf(data: InvoiceData): Promise<Buffer> {
   const accent = rgb(0.91, 0.33, 0.18);
 
   page.drawRectangle({ x: 0, y: 780, width: 595.28, height: 62, color: rgb(0.96, 0.94, 0.9) });
-  page.drawText("CVSTORE", { x: 48, y: 806, size: 18, font: bold, color: ink });
+  page.drawText("DIGITAL HEROES", { x: 48, y: 806, size: 18, font: bold, color: ink });
   page.drawText("web-to-print · labels · race numbers · signage", {
     x: 48,
     y: 790,
@@ -296,7 +296,7 @@ export async function renderInvoicePdf(data: InvoiceData): Promise<Buffer> {
     font,
     color: muted,
   });
-  page.drawText("CVStore Print Co.", {
+  page.drawText("Digital Heroes", {
     x: 48,
     y: 80,
     size: 8,
@@ -305,7 +305,7 @@ export async function renderInvoicePdf(data: InvoiceData): Promise<Buffer> {
   });
 
   pdf.setTitle(`Invoice ${data.orderNumber}`);
-  pdf.setProducer("CVStore web-to-print engine");
+  pdf.setProducer("Digital Heroes web-to-print engine");
   return Buffer.from(await pdf.save());
 }
 

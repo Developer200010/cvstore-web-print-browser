@@ -25,7 +25,7 @@ export function AdminNav() {
       {open && <button className="admin-nav-backdrop" onClick={() => setOpen(false)} aria-label="Close admin navigation" />}
       <aside className={`admin-sidebar ${open ? "is-open" : ""}`}>
         <div className="flex items-start justify-between gap-3">
-          <Link href="/admin" className="block" onClick={() => setOpen(false)}><span className="eyebrow">CVStore</span><span className="display mt-2 block text-xl">Admin studio</span></Link>
+          <Link href="/admin" className="block" onClick={() => setOpen(false)}><span className="eyebrow">Digital Heroes</span><span className="display mt-2 block text-xl">Admin studio</span></Link>
           <button className="admin-close-button" onClick={() => setOpen(false)} aria-label="Close admin navigation">×</button>
         </div>
         <div className="mt-8"><p className="eyebrow px-3">Workspace</p><nav className="mt-2 space-y-1" aria-label="Admin navigation">

@@ -319,7 +319,7 @@ export default async function OrderDetailPage({
             <p className="mt-2 text-sm text-ink-soft">
               Questions on stock, colour or turnaround go to the studio — quote {order.order_number}.
             </p>
-            <a href="mailto:studio@digitalheroes.co.uk" className="btn btn-ghost mt-3 w-full">
+            <a href="mailto:studio@digitalheroes.co.in" className="btn btn-ghost mt-3 w-full">
               Email the studio
             </a>
           </div>

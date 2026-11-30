@@ -84,7 +84,7 @@ export function clamp(n: number, min: number, max: number): number {
 /** A default composition that already looks like a finished label. */
 export function defaultDesign(productSlug: string, widthMm: number, heightMm: number, printArea: { x: number; y: number; w: number; h: number }): DesignDoc {
   const pa = printArea;
-  const station = productSlug.includes("race") ? "RACE CONTROL" : "CVSTORE · EST. 2016";
+  const station = productSlug.includes("race") ? "RACE CONTROL" : "DIGITAL HEROES · EST. 2016";
   const title = productSlug.includes("race") ? "1042" : "FELL & DALE";
   const sub = productSlug.includes("race") ? "A. WHITTAKER" : "SMALL BATCH PRINT";
 

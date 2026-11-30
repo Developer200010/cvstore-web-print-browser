@@ -56,7 +56,7 @@ export async function authenticate(email: string, password: string): Promise<Cre
     .maybeSingle();
   if (profileError || !profile) {
     await supabase.auth.signOut();
-    return { ok: false, error: "Your Supabase account has no CVStore profile yet." };
+    return { ok: false, error: "Your Supabase account has no Digital Heroes profile yet." };
   }
   return { ok: true, userId: Number(profile.id) };
 }

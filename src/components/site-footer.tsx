@@ -11,7 +11,7 @@ export async function SiteFooter() {
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="display text-2xl">CVSTORE</p>
+            <p className="display text-2xl">DIGITAL HEROES</p>
             <p className="mt-3 max-w-xs text-sm text-paper/70">
               A print house under one roof: six divisions, one platform, files ready for the press the moment an order
               lands.
@@ -61,15 +61,15 @@ export async function SiteFooter() {
               <br />
               Hebden Bridge HX7 8AA
               <br />
-              <a href="mailto:studio@digitalheroes.co.uk" className="underline decoration-paper/30 hover:text-white">
-                studio@digitalheroes.co.uk
+              <a href="mailto:studio@digitalheroes.co.in" className="underline decoration-paper/30 hover:text-white">
+                studio@digitalheroes.co.in
               </a>
             </address>
           </div>
         </div>
 
         <div className="mt-12 flex flex-col gap-2 border-t border-paper/15 pt-6 text-xs text-paper/50 sm:flex-row sm:items-center sm:justify-between">
-          <p className="spec">© 2026 CVStore Print Co.</p>
+          <p className="spec">© 2026 Digital Heroes</p>
           <p className="spec">
             Digital press · 300 dpi minimum · VAT inclusive pricing
           </p>
